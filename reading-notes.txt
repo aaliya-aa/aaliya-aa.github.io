@@ -1,0 +1,25 @@
+# NOTES — things that made me curious (mostly science articles, plus the odd book, workout or recipe)
+#
+# HOW TO ADD A NOTE (on GitHub: open this file, click the pencil, edit, then "Commit changes")
+# 1. Copy the five lines of the example below.
+# 2. Paste them under the line "ADD NEW NOTES BELOW", remove the # at the start of each line, and fill them in.
+# 3. Put a line with three dashes (---) between notes.
+# The newest date shows first. The "Notes" link appears in the menu once there is at least one note.
+#
+# date: 2026-12-31
+# title: The title of the article
+# link: https://the-article-address
+# source: Where it was published, e.g. Quanta Magazine
+# note: What made you curious about it, in one or two sentences.
+# tags: aging, books
+#
+# Lines that start with # are ignored, so they never show on the site.
+# ---------------------------------------------------------------------
+# ADD NEW NOTES BELOW
+
+date: 2026-12-31
+title: Knowledge of gym goers on myths and truths in resistance training
+link: https://doi.org/10.1038/s41598-025-87485-8
+source: Scientific Reports, 2025
+note: The gym is my happy place, so I wanted to know how much gym wisdom actually holds up. Across 721 gym-goers, most could tell myth from evidence about as well as chance, a reminder that research only helps if it reaches people.
+tags: workouts, science communication

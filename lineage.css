@@ -1,99 +1,37 @@
-/* Academic genealogy: palette-aware, inclusive of historical portraits. */
-#roots{padding-top:clamp(38px,6vw,80px)}
-#roots .gene-head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-#roots .gene-head .intro{margin:0;max-width:57ch}
-#roots .gene-legend{display:flex;flex-wrap:wrap;gap:9px 18px;padding:13px 0 0;font:500 12px/1.4 var(--mono);color:var(--mut)}
-#roots .gene-legend span{display:flex;gap:8px;align-items:center}
-#roots .gene-legend i{width:25px;border-top:2px solid var(--mut);display:inline-block}
-#roots .gene-legend .post{border-color:var(--acc);border-top-style:dashed}
-#roots .gene-legend .possible{border-color:var(--mut);border-top-style:dotted}
-#roots .gene-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 28px 65px -40px var(--shc)}
-#roots .gene-main{padding:clamp(16px,3vw,32px);background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--soft) 45%,transparent),transparent 65%);min-width:0}
-#roots .gene-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;color:var(--mut);font:500 10px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.065em;margin-bottom:12px}
-#roots .gene-branches span:first-child{color:var(--ink)}
-#roots .gene-canvas{position:relative;display:grid;max-width:860px;margin:0 auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto);column-gap:10px;row-gap:43px;padding:6px 0 4px;isolation:isolate}
+/* Academic roots: portraits joined by lines, sized to sit beside the trajectory. */
+#roots .gene-shell{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 46px -30px var(--shc);overflow:hidden}
+#roots .gene-main{padding:clamp(18px,2.6vw,28px) clamp(10px,2vw,22px) clamp(16px,2vw,22px);background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--soft) 40%,transparent),transparent 65%)}
+#roots .gene-canvas{position:relative;display:grid;max-width:560px;margin:0 auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto);column-gap:8px;row-gap:34px;padding:4px 0;isolation:isolate}
 #roots .gene-links{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:-1;overflow:visible}
-#roots .gene-links path{fill:none;stroke:var(--mut);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;opacity:.72;transition:opacity .2s,stroke-width .2s}
-#roots .gene-links path.dim{opacity:.17}
-#roots .gene-links path.active{opacity:1;stroke-width:2.6;stroke:var(--acc)}
-#roots .gene-node{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;align-self:start;justify-self:center;width:100%;max-width:214px;gap:5px;background:none;border:0;border-radius:12px;color:var(--ink);font-family:var(--sans);text-align:center;padding:0 2px 4px;margin:0;cursor:default;outline-offset:6px;transition:opacity .2s}
-#roots .gene-portrait{position:relative;display:grid;place-items:center;flex:none;width:clamp(65px,8vw,96px);aspect-ratio:1;border-radius:50%;background:var(--soft);border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--line),0 8px 18px -11px var(--shc);overflow:hidden;transition:box-shadow .25s,transform .25s;color:var(--mut);font:500 23px var(--serif)}
+#roots .gene-links path{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round;opacity:.7;transition:opacity .2s,stroke-width .2s}
+#roots .gene-links path.dim{opacity:.16}
+#roots .gene-links path.active{opacity:1;stroke-width:2.4;stroke:var(--acc)}
+#roots .gene-node{display:flex;flex-direction:column;align-items:center;justify-self:center;align-self:start;width:100%;gap:6px;margin:0;padding:0 2px;text-align:center;color:var(--ink);border-radius:12px;outline-offset:6px;cursor:default}
+#roots .gene-portrait{display:grid;place-items:center;width:clamp(58px,6.4vw,80px);aspect-ratio:1;border-radius:50%;background:var(--soft);border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--line),0 8px 18px -11px var(--shc);overflow:hidden;color:var(--mut);font:600 18px var(--sans);transition:box-shadow .2s,transform .2s}
 #roots .gene-portrait img{width:100%;height:100%;display:block;object-fit:cover}
-#roots .gene-node:hover .gene-portrait,#roots .gene-node:focus-visible .gene-portrait{transform:translateY(-3px);box-shadow:0 0 0 2px var(--acc),0 10px 25px -12px var(--shc)}
-#roots .gene-node[data-person=aaliya] .gene-portrait{box-shadow:0 0 0 2.5px var(--acc),0 0 0 7px color-mix(in srgb,var(--acc) 14%,transparent),0 8px 20px -12px var(--shc)}
-#roots .gene-node .gene-name{font:700 clamp(12px,1.35vw,16px)/1.18 var(--sans);text-wrap:balance;margin:4px 0 0;max-width:100%}
-#roots .gene-node .gene-inst{font:500 clamp(10px,1.0vw,12px)/1.35 var(--mono);color:var(--mut);text-wrap:balance}
-#roots .gene-node.selected .gene-name{color:var(--acc)}
-#roots .gene-node.tentative .gene-portrait{outline:1px dashed var(--mut);outline-offset:3px}
-#roots .gene-node.tentative .gene-name{color:var(--mut)}
-#roots .gene-node .gene-badge{background:var(--soft);color:var(--ink);padding:3px 9px;border-radius:999px;font:500 10px/1.2 var(--mono);margin-top:2px}
-#roots .gene-node[data-person=aaliya]{grid-column:2;grid-row:5}
-#roots .gene-node[data-person=aaliya] .gene-portrait{width:clamp(84px,10vw,122px);border-width:3px}
-#roots .gene-node[data-person=shalev]{grid-column:2;grid-row:4}
-#roots .gene-node[data-person=shalev] .gene-portrait{width:clamp(78px,9vw,108px)}
-#roots .gene-node[data-person=smith]{grid-column:1;grid-row:1}
-#roots .gene-node[data-person=wyatt]{grid-column:1;grid-row:2}
-#roots .gene-node[data-person=elder]{grid-column:2;grid-row:2}
+#roots .gene-node:hover .gene-portrait,#roots .gene-node:focus-visible .gene-portrait{transform:translateY(-2px);box-shadow:0 0 0 2px var(--acc),0 10px 22px -12px var(--shc)}
+#roots .gene-node .gene-name{font:600 var(--fs-small)/1.25 var(--sans);text-wrap:balance;margin:2px 0 0;max-width:100%}
 #roots .gene-node[data-person=underwood]{grid-column:3;grid-row:1}
+#roots .gene-node[data-person=elder]{grid-column:2;grid-row:2}
 #roots .gene-node[data-person=mednick]{grid-column:3;grid-row:2}
 #roots .gene-node[data-person=ebstein]{grid-column:1;grid-row:3}
 #roots .gene-node[data-person=caspi]{grid-column:2;grid-row:3}
 #roots .gene-node[data-person=moffitt]{grid-column:3;grid-row:3}
+#roots .gene-node[data-person=shalev]{grid-column:2;grid-row:4}
+#roots .gene-node[data-person=shalev] .gene-portrait{width:clamp(64px,7vw,90px)}
+#roots .gene-node[data-person=aaliya]{grid-column:2;grid-row:5}
+#roots .gene-node[data-person=aaliya] .gene-portrait{width:clamp(72px,8vw,100px);border-width:3px;box-shadow:0 0 0 2.5px var(--acc),0 0 0 7px color-mix(in srgb,var(--acc) 14%,transparent),0 8px 20px -12px var(--shc)}
 #roots .gene-node[data-person=aaliya] .gene-name{color:var(--acc)}
-#roots .gene-side{display:flex;flex-direction:column;border-left:1px solid var(--line);padding:clamp(20px,2.7vw,31px);gap:22px;background:color-mix(in srgb,var(--card) 85%,var(--bg))}
-#roots .gene-side-inner{position:sticky;top:30px;display:flex;flex-direction:column;gap:15px}
-#roots .gene-side-label{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.075em;color:var(--mut);margin:0}
-#roots .gene-detail{min-height:245px}
-#roots .gene-detail h3{font:400 italic clamp(30px,3vw,42px)/1.05 var(--serif);margin:8px 0 11px}
-#roots .gene-detail p{margin:0 0 12px;font-size:14.5px;line-height:1.6;color:var(--mut)}
-#roots .gene-detail .gene-relation{color:var(--acc);font:500 12px/1.5 var(--mono);margin:0}
-#roots .gene-detail a{display:inline-block;color:var(--ink);font:600 13px/1.5 var(--sans);text-underline-offset:3px;margin:5px 10px 0 0}
-#roots .gene-detail a:hover{color:var(--acc)}
-#roots .gene-uncertain{border-top:1px solid var(--line);padding-top:15px;font-size:13px;line-height:1.55;color:var(--mut);margin-top:4px}
-#roots .gene-uncertain strong{color:var(--ink)}
-#roots .gene-uncertain p{margin:6px 0 0}
-#roots .gene-controls{border-top:1px solid var(--line);padding-top:15px}
-#roots .gene-controls label{display:flex;align-items:center;gap:10px;font:500 12px/1.35 var(--mono);cursor:pointer;color:var(--ink)}
-#roots .gene-controls input{accent-color:var(--acc);width:18px;height:18px;flex:none}
-#roots .gene-node[hidden]{display:none}
-#roots .gene-canvas.hide-provisional [data-person=smith],#roots .gene-canvas.hide-provisional [data-person=wyatt]{display:none}
-#roots .gene-canvas.hide-provisional .gene-links .provisional{display:none}
-#roots .gene-credits{margin:16px 0 0;color:var(--mut);font:500 12px/1.6 var(--mono)}
+#roots .gene-end{margin:26px 0 2px;text-align:center;font-size:var(--fs-small);color:var(--mut)}
+#roots .gene-credits{margin:14px 0 0;color:var(--mut);font:500 var(--fs-label)/1.6 var(--mono)}
 #roots .gene-credits summary{cursor:pointer;display:inline-block}
-#roots .gene-credits summary::before{content:'＋';color:var(--acc);margin-right:6px}
-#roots .gene-credits[open] summary::before{content:'−'}
-#roots .gene-credits ul{margin:12px 0 0;padding:0 0 0 18px;columns:2;column-gap:30px}
-#roots .gene-credits li{margin-bottom:6px;break-inside:avoid}
-#roots .gene-credits a{text-underline-offset:2px}
-@media(max-width:860px){
- #roots .gene-shell{grid-template-columns:1fr}
- #roots .gene-side{border-left:0;border-top:1px solid var(--line)}
- #roots .gene-side-inner{position:static;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px 25px}
- #roots .gene-side-label{grid-column:1/-1}
- #roots .gene-detail{min-height:0;grid-row:2/4}
- #roots .gene-uncertain{border-top:0;margin:0;padding:0;grid-column:2}
- #roots .gene-controls{grid-column:2}
- #roots .gene-portrait{width:clamp(70px,13vw,100px)}
- #roots .gene-node[data-person=shalev] .gene-portrait{width:clamp(80px,15vw,110px)}
- #roots .gene-node[data-person=aaliya] .gene-portrait{width:clamp(88px,17vw,122px)}
+#roots .gene-credits summary::marker{content:""}
+#roots .gene-credits summary::before{content:"+";color:var(--acc);margin-right:6px}
+#roots .gene-credits[open] summary::before{content:"−"}
+#roots .gene-credits ul{margin:12px 0 0;padding:0 0 0 18px}
+#roots .gene-credits li{margin-bottom:6px;font:inherit}
+#roots .gene-credits a{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:2px}
+@media(max-width:480px){
+ #roots .gene-canvas{row-gap:30px;column-gap:4px}
+ #roots .gene-node .gene-name{font-size:13px}
 }
-@media(max-width:490px){
- #roots .gene-main{padding:15px 8px 20px}
- #roots .gene-canvas{row-gap:37px;column-gap:5px}
- #roots .gene-branches{gap:4px;font-size:9px;letter-spacing:0}
- #roots .gene-node{gap:3px;padding:0 1px 3px}
- #roots .gene-node .gene-name{font-size:12px}
- #roots .gene-node .gene-inst{font-size:9.5px}
- #roots .gene-node .gene-badge{font-size:9px;padding:3px 5px}
- #roots .gene-side-inner{display:flex;gap:13px}
- #roots .gene-uncertain{border-top:1px solid var(--line);padding-top:14px}
- #roots .gene-credits ul{columns:1}
- #roots .gene-legend{gap:8px 13px;font-size:11px}
-}
-#roots .gene-side-top{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-column:1/-1}
-#roots .gene-return{display:none;border:0;background:none;color:var(--acc);font:600 12px var(--sans);padding:7px 0;cursor:pointer;white-space:nowrap}
-#roots .gene-side{scroll-margin-top:18px}
-@media(max-width:860px){#roots .gene-return{display:block}}
-
-#roots .gene-title{margin:0 0 26px}
-#roots .gene-end{margin:30px 0 4px;text-align:center;font:400 italic clamp(18px,1.8vw,22px)/1.4 var(--serif);color:var(--mut)}

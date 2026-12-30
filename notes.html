@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes · Aaliya Ahamed</title>
+<meta name="description" content="Science articles, books and more that made Aaliya Ahamed curious, with a short note on each.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');try{const p=localStorage.getItem('pal');if(['he','methylene','sybr','dapi'].includes(p))document.documentElement.dataset.pal=p}catch(e){}</script>
+<link rel="stylesheet" href="site.css?v=2">
+<script src="site.js?v=3" defer></script>
+<style>
+.gwrap{max-width:780px;margin:0 auto;padding:calc(var(--bar) + clamp(40px,7vw,80px)) clamp(18px,4vw,40px) clamp(60px,8vw,100px)}
+.gwrap h1{font-size:var(--fs-h2);font-weight:700;line-height:1.1;letter-spacing:-.025em;margin:6px 0 18px}
+.nlist{list-style:none;margin:40px 0 0;padding:0}
+.note{padding:28px 0;border-top:1px solid var(--line)}
+.note:last-child{border-bottom:1px solid var(--line)}
+.note .mono{margin-bottom:6px}
+.note h2{font-size:var(--fs-h3);font-weight:650;line-height:1.3;letter-spacing:-.015em;margin:0 0 4px}
+.note h2 a{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1.5px;text-underline-offset:.2em}
+.note h2 a:hover{color:var(--acc)}
+.note .src{font-size:var(--fs-small);color:var(--mut);margin:0 0 10px}
+.note .why{display:block;margin:12px 0 4px}
+.note .take{margin:0;max-width:66ch}
+.note .tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0;padding:0;list-style:none}
+.note .tags li{font:500 var(--fs-label)/1.2 var(--mono);padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.empty{margin-top:36px;color:var(--mut)}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="topbar" id="topbar">
+<div class="topin">
+<a class="brand" href="index.html">Aaliya Ahamed</a>
+<nav class="nav" id="nav" aria-label="Sections">
+<button class="navt" id="navt" type="button" aria-expanded="false" aria-controls="navl"><i aria-hidden="true"></i>Menu</button>
+<ul id="navl">
+<li><a href="index.html#about">About</a></li>
+<li><a href="index.html#research">Research</a></li>
+<li><a href="index.html#clock">Aging clock</a></li>
+<li><a href="index.html#path">My path</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+<li id="navNotes"><a href="notes.html" aria-current="page">Notes</a></li>
+<li><a href="glossary.html">Glossary</a></li>
+<li><a class="cv" href="Aaliya-Ahamed-CV.pdf?v=2" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span><span class="sr"> (PDF, opens in a new tab)</span></a></li>
+</ul>
+</nav>
+<button id="pal" type="button" title="Colour theme"><i aria-hidden="true"></i><span class="sr" id="palName">Colour theme</span></button>
+</div>
+</header>
+
+<main id="main" class="gwrap">
+<p class="mono">Notes</p>
+<h1>Things that made me curious</h1>
+<p class="lead">Mostly science articles, plus the odd book, workout or recipe, with what made me curious about each one.</p>
+<ol class="nlist" id="nlist" aria-live="polite"></ol>
+<p class="empty" id="nempty" hidden>No notes yet. Check back soon.</p>
+
+<footer class="foot">
+<p class="mono lt"><i class="ltd" aria-hidden="true"></i><span id="ltT">Local time in State College, PA</span></p>
+<p class="mono"><a href="index.html">← Back to the homepage</a></p>
+</footer>
+</main>
+<div id="cursor" aria-hidden="true"></div>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+  const list=document.getElementById('nlist'),empty=document.getElementById('nempty');
+  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+  const fmt=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');if(!m)return d||'';
+    return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+  window.loadNotes().then(notes=>{
+    notes.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+    if(!notes.length){empty.hidden=false;return}
+    notes.forEach(n=>{
+      const li=el('li','note');
+      if(n.date)li.appendChild(el('p','mono',fmt(n.date)));
+      const h=el('h2');
+      if(/^https?:\/\//i.test(n.link||'')){const a=el('a',null,n.title);a.href=n.link;a.target='_blank';a.rel='noopener';h.appendChild(a)}else h.textContent=n.title;
+      li.appendChild(h);
+      if(n.source)li.appendChild(el('p','src',n.source));
+      if(n.note){li.appendChild(el('span','mono why','What made me curious'));li.appendChild(el('p','take',n.note))}
+      const tags=(n.tags||'').split(',').map(t=>t.trim()).filter(Boolean);
+      if(tags.length){const ul=el('ul','tags');tags.forEach(t=>ul.appendChild(el('li',null,t)));li.appendChild(ul)}
+      list.appendChild(li)});
+  });
+});
+</script>
+</body>
+</html>
