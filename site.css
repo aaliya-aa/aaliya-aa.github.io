@@ -8,8 +8,8 @@
   --sans:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --fs-name:clamp(50px,7.2vw,100px);
-  --fs-h2:clamp(30px,3.4vw,42px);
-  --fs-h3:clamp(19px,1.6vw,22px);
+  --fs-h2:clamp(36px,4.4vw,54px);
+  --fs-h3:clamp(21px,1.9vw,25px);
   --fs-lead:clamp(18px,1.45vw,20px);
   --fs-body:17px;
   --fs-small:15px;
@@ -42,8 +42,8 @@ em,i{font-style:italic} /* only for highlighting, species and gene names, journa
 
 /* links: underlined, nothing else looks clickable */
 a{color:inherit}
-:where(main) :where(p,li,dd,figcaption,td) a:not(.btn):not(.chip){text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1.5px;text-underline-offset:.2em;transition:color .15s}
-:where(main) :where(p,li,dd,figcaption,td) a:not(.btn):not(.chip):hover{color:var(--acc)}
+:where(main) :where(p,li,dd,figcaption,td) a:not(.btn):not(.chip),.link{color:color-mix(in srgb,var(--acc) 82%,var(--ink));text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1.5px;text-underline-offset:.2em;transition:text-decoration-thickness .15s}
+:where(main) :where(p,li,dd,figcaption,td) a:not(.btn):not(.chip):hover,.link:hover{text-decoration-thickness:2.5px}
 
 /* building blocks */
 .scene{position:relative;padding:clamp(72px,9vw,120px) 0}
