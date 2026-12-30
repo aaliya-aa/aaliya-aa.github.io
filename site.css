@@ -21,7 +21,7 @@
 :root[data-pal=dapi]{color-scheme:dark;--bg:#11132A;--bg2:#1C2046;--card:#191C38;--ink:#E9ECFF;--mut:#B3B9E2;--faint:rgba(233,236,255,.17);--acc:#8EA6FF;--soft:#2A3170;--line:rgba(233,236,255,.15);--on:#11132A;--shc:rgba(0,0,0,.6)}
 
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 8px);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar);scroll-snap-type:y proximity;-webkit-text-size-adjust:100%}
 body{margin:0;--grid:color-mix(in srgb,var(--ink) 6.5%,transparent);background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/40px 40px,radial-gradient(1100px 700px at 75% -5%,var(--bg2),transparent 65%) no-repeat,var(--bg);color:var(--ink);font:400 var(--fs-body)/1.65 var(--sans);overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 img{max-width:100%}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -46,7 +46,9 @@ a{color:inherit}
 :where(main) :where(p,li,dd,figcaption,td) a:not(.btn):not(.chip):hover,.link:hover{text-decoration-thickness:2.5px}
 
 /* building blocks */
-.scene{position:relative;padding:clamp(72px,9vw,120px) 0}
+.scene{position:relative;padding:clamp(56px,7vw,96px) 0;scroll-snap-align:start}
+/* a visible boundary between light sections */
+.scene+.scene:not(.lab),.lab+.scene{border-top:1px solid var(--line)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 46px -30px var(--shc)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1.2 var(--sans);cursor:pointer;text-decoration:none;transition:border-color .2s,background-color .2s}
 .btn:hover{border-color:var(--acc)}
